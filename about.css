@@ -1,0 +1,100 @@
+.avatar {
+  text-decoration: none;
+  transform: translateZ(0);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.avatar:hover {
+  transform: translateY(-2px);
+}
+
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.about-content {
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.about-blurb {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text);
+  margin: 0 auto 2rem;
+  max-width: var(--max-w);
+
+
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 1.35rem 1.4rem;
+}
+
+
+main { animation: none; }
+/* Entrance animation for every top-level block, staggered like the index
+   buttons. fill: backwards (not both): the fill is released once the
+   animation ends, so persisted transforms never block interaction styles
+   (the avatar's hover lift stays live). */
+.page-title, .refsheet, .back-link, .about-blurb, .profile .avatar {
+  animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.profile .avatar, .page-title { animation-delay: 0.10s; }
+.about-blurb { animation-delay: 0.22s; }
+.refsheet { animation-delay: 0.34s; }
+.back-link { animation-delay: 0.46s; }
+
+.refsheet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(800px, 95vw);
+  position: relative;
+  left: 50%;
+  margin-left: calc(-1 * min(400px, 47.5vw));
+}
+
+.refsheet img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.refsheet figcaption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.refsheet figcaption a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, var(--purple-300), var(--purple-100));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.back-link {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .page-title { font-size: 1.65rem; }
+}
