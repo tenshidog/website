@@ -100,16 +100,12 @@ body[data-bg="night-sky"] .traces {
   position: fixed;
   inset: 0;
   z-index: 1;
-  /* Explicit box size: an <svg> with a viewBox falls back to its intrinsic
-     aspect ratio, which collapsed the box to a thin top strip on portrait
-     screens. width/height force the box to fill the viewport. */
+
   width: 100%;
   height: 100%;
   pointer-events: none;
 
-  /* The mask follows the screen. preserveAspectRatio="slice" scales the circuit
-     to fill the viewport, so shrinking the screen zooms into the pattern and
-     crops the outer edges; the fade always sits at the visible screen edges. */
+
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-position: center;

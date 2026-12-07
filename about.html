@@ -762,7 +762,7 @@
   <main>
     <div class="profile">
       <a class="avatar" href="index.html">
-        <img src="images/avatar.webp" width="461" height="440" loading="lazy" decoding="async" alt="Avatar" />
+        <img src="images/avatar.webp" width="456" height="456" loading="lazy" decoding="async" alt="Avatar" />
       </a>
       <h1 class="page-title">About Me</h1>
     </div>
@@ -792,6 +792,11 @@
   <script>
   (function () {
     var themes = ['circuit', 'night-sky', 'blossom'];
+    var AVATAR_SRC = {
+      'circuit': 'images/avatar.webp',
+      'night-sky': 'images/avatar-night-sky.webp',
+      'blossom': 'images/avatar-blossom.webp'
+    };
     var chosen = sessionStorage.getItem('bg-theme');
     var cycle = null;
     try { cycle = JSON.parse(sessionStorage.getItem('bg-cycle')); } catch (e) { cycle = null; }
@@ -837,7 +842,11 @@
       }
     }
     var avatar = document.querySelector('.avatar');
-    if (avatar) avatar.dataset.style = chosen;
+    if (avatar) {
+      avatar.dataset.style = chosen;
+      var img = avatar.querySelector('img');
+      if (img && AVATAR_SRC[chosen]) img.src = AVATAR_SRC[chosen];
+    }
   })();
   </script>
 

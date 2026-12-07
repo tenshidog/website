@@ -38,10 +38,6 @@
 
 
 main { animation: none; }
-/* Entrance animation for every top-level block, staggered like the index
-   buttons. fill: backwards (not both): the fill is released once the
-   animation ends, so persisted transforms never block interaction styles
-   (the avatar's hover lift stays live). */
 .page-title, .refsheet, .back-link, .about-blurb, .profile .avatar {
   animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }

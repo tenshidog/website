@@ -757,7 +757,7 @@
 
   <main>
     <div class="profile">
-      <img class="avatar" src="images/avatar.webp" width="461" height="440" loading="lazy" decoding="async" alt="Art by Komori Takami" title="Art by Komori Takami" data-style="circuit"/>
+      <img class="avatar" src="images/avatar.webp" width="456" height="456" loading="lazy" decoding="async" alt="Art by Komori Takami" title="Art by Komori Takami" data-style="circuit"/>
       <h1 class="username">Tenshi</h1>
     </div>
 
@@ -824,6 +824,11 @@
   <script>
   (function () {
     var themes = ['circuit', 'night-sky', 'blossom'];
+    var AVATAR_SRC = {
+      'circuit': 'images/avatar.webp',
+      'night-sky': 'images/avatar-night-sky.webp',
+      'blossom': 'images/avatar-blossom.webp'
+    };
 
     function applyTheme(name) {
       sessionStorage.setItem('bg-theme', name);
@@ -862,7 +867,10 @@
       }
 
       var avatar = document.querySelector('.avatar');
-      if (avatar) avatar.dataset.style = name;
+      if (avatar) {
+        avatar.dataset.style = name;
+        avatar.src = AVATAR_SRC[name];
+      }
     }
 
     var chosen = sessionStorage.getItem('bg-theme');
