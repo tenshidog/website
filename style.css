@@ -6,7 +6,8 @@
 
 @font-face {
   font-family: 'Inter';
-  src: url('fonts/Inter_18pt-Regular.ttf');
+  src: url('fonts/Inter_18pt-Regular.woff2') format('woff2'),
+       url('fonts/Inter_18pt-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -14,7 +15,8 @@
 
 @font-face {
   font-family: 'Inter';
-  src: url('fonts/Inter_18pt-Medium.ttf');
+  src: url('fonts/Inter_18pt-Medium.woff2') format('woff2'),
+       url('fonts/Inter_18pt-Medium.ttf') format('truetype');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -22,7 +24,8 @@
 
 @font-face {
   font-family: 'Inter';
-  src: url('fonts/Inter_18pt-Bold.ttf');
+  src: url('fonts/Inter_18pt-Bold.woff2') format('woff2'),
+       url('fonts/Inter_18pt-Bold.ttf') format('truetype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -92,6 +95,15 @@ body {
 body[data-bg="night-sky"] .bg,
 body[data-bg="night-sky"] .traces {
   display: none;
+}
+
+body[data-bg="night-sky"] .circuit-defs .trace-pulse,
+body[data-bg="night-sky"] .circuit-defs .trace-node,
+body[data-bg="night-sky"] .circuit-defs .trace-node-soft,
+body[data-bg="blossom"] .circuit-defs .trace-pulse,
+body[data-bg="blossom"] .circuit-defs .trace-node,
+body[data-bg="blossom"] .circuit-defs .trace-node-soft {
+  animation-play-state: paused !important;
 }
 
 
@@ -599,7 +611,6 @@ body[data-bg="night-sky"] .shooting-star-track::after {
   body[data-bg="night-sky"] .aurora-4 { height: 16%; animation-duration: 17s; }
   body[data-bg="night-sky"] .aurora { filter: blur(60px); }
   body[data-bg="night-sky"] .shooting-star { display: none; }
-  /* keep the middle shooting star on mobile, with a shorter travel so the streak fits on screen */
   body[data-bg="night-sky"] .shooting-star-middle { display: block; }
   body[data-bg="night-sky"] .shooting-star-middle .shooting-star-track { --shoot-length: 200px; }
 
@@ -823,6 +834,9 @@ body[data-bg="blossom"] .link-btn::before {
 body[data-bg="blossom"] .link-btn:hover .icon { color: #c2457f; }
 body[data-bg="blossom"] .link-btn:focus-visible { outline-color: #8a4f9e; }
 
+
+.blossom-sky .bl-p{filter:none}
+.blossom-sky .bl-p i{border-radius:0;background-color:transparent}
 
 @media (prefers-reduced-motion: reduce) {
   .bl-cloud, .bl-branch svg, .bl-rays { animation: none; }
